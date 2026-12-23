@@ -20,7 +20,7 @@ concurrency:
 jobs:
   test:
     name: Julia 1-macos-aarch64
-    runs-on: self-hosted
+    runs-on: [self-hosted, macos, arm64]
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
