@@ -19,12 +19,14 @@ concurrency:
 
 jobs:
   test:
-    uses: ./.github/workflows/ReusableTest.yml
-    with:
-      os: macstadium
-      version: 1
-      arch: aarch64
-      allow_failure: false
-      run_codecov: false
-    secrets:
-      codecov_token: ${{ secrets.CODECOV_TOKEN }}
+    name: Julia 1-macos-aarch64
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v7
+      - uses: julia-actions/setup-julia@v3
+        with:
+          version: 1
+          arch: aarch64
+      - uses: julia-actions/cache@v3
+      - uses: julia-actions/julia-buildpkg@v1
+      - uses: julia-actions/julia-runtest@v1
