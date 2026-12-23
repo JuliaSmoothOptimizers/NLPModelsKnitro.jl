@@ -182,6 +182,10 @@ function SolverCore.solve!(
   set_solution!(stats, x)
   set_objective!(stats, obj_val)
   set_residuals!(stats, primal_feas, dual_feas)
+  # Knitro defines dual_feas as the maximum of the norms of the gradient of the Lagrangian
+  # and the complementarity residual.
+  # primal_feas and dual_feas are unscaled.
+  set_complementarity!(stats, dual_feas)
   set_iter!(stats, convert(Int, iter))
   set_time!(stats, Δt)
   zL = similar(lambda_, has_bounds(nlp) ? nlp.meta.nvar : 0)
